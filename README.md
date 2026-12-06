@@ -1,7 +1,8 @@
-# Quantum Demos: finance, search, cryptography
+# Qubits & Bonds: quantum computing for finance
 
-Five small, runnable programs, one per quantum or post-quantum toolkit. Each one solves
-a real problem end to end and checks its answer against a classical baseline.
+Runnable quantum and post-quantum programs for finance, each checked against a classical
+baseline. This repo is the code behind the **Qubits & Bonds** channel
+([@qubitsandbonds](https://x.com/qubitsandbonds)): every episode is a demo you can run on a laptop.
 
 | # | Toolkit | Problem | What it shows |
 |---|---------|---------|---------------|
