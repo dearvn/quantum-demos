@@ -11,12 +11,13 @@ baseline. This repo is the code behind the **Qubits & Bonds** channel
 | 3 | **Cirq** (Google) | BB84 quantum key distribution | An eavesdropper is detected by the error rate |
 | 4 | **PennyLane** (Xanadu) | Constrained portfolio selection | QAOA with an XY mixer finds the brute-force optimum |
 | 5 | **Go** standard library | ML-KEM (FIPS 203) + hybrid TLS 1.3 | The post-quantum migration that is shipping today |
+| 6 | **Qiskit** (Python) | 99% VaR and 97.5% Expected Shortfall | Quantum risk analysis: amplitude estimation of tail probabilities |
 
 ## Quick start
 
 ```bash
 make setup   # Python 3.12 venv with Qiskit, Cirq, PennyLane and Q# (needs uv)
-make all     # runs all five demos (Go 1.25+ for demo 5)
+make all     # runs all six demos (Go 1.25+ for demo 5)
 ```
 
 Every demo runs on a laptop simulator in under 20 seconds; no quantum hardware or cloud account is needed.
@@ -110,6 +111,30 @@ X25519MLKEM768   negotiated=X25519MLKEM768   bytes sent= 1517 recv= 1850
 ML-KEM runs about as fast as elliptic-curve Diffie-Hellman, but each handshake sends roughly 1 KB more.
 Hybrid key exchange stays secure as long as either X25519 or ML-KEM holds, which defends against
 "harvest now, decrypt later" attacks today.
+
+## 6. Value at Risk and Expected Shortfall with QAE (Qiskit)
+
+[`06_qiskit_var_cvar/var_cvar_qae.py`](06_qiskit_var_cvar/var_cvar_qae.py)
+
+The risk numbers regulators ask for: 99% VaR (Basel) and 97.5% Expected Shortfall (FRTB) for the
+10-day loss of a $10M portfolio. The loss distribution mixes a calm and a stress regime to give
+it a fat tail, and is loaded into 6 qubits (64 points). Following Woerner & Egger (2019), a CDF
+oracle plus a bisection search finds VaR, and two more amplitude estimations give ES. The
+amplitude-estimation code is shared with demo 1.
+
+```
+                            exact (grid)       quantum   q |err|  MC |err|
+99% VaR                       $1,227,070    $1,227,070    17,168    29,529
+97.5% Expected Shortfall      $1,189,866    $1,204,133    22,573    29,633
+P(L >= 97.5% VaR)                0.02508       0.02526   0.00029   0.00107
+```
+
+Errors are averaged over 20 seeds (`--trials 20`); Monte Carlo gets as many samples as the
+quantum run made oracle queries. One amplitude estimation measures a tail probability about
+3.7× more precisely than Monte Carlo on the same budget. The end-to-end gain on VaR and ES is
+smaller, 1.3–1.7×, for two reasons. Bisection spends most of its budget on easy steps, and
+on this grid the 98.99% and 99.15% points straddle the 99% level, so any method sometimes
+lands one $68,672 step off.
 
 ## Honest caveats
 

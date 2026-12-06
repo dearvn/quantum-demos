@@ -1,14 +1,15 @@
 PY ?= .venv/bin/python
 
-.PHONY: setup all qiskit qsharp cirq pennylane go
+.PHONY: setup all qiskit qsharp cirq pennylane go var
 
 setup:
 	uv venv --python 3.12 .venv && uv pip install --python .venv -r requirements.txt
 
-all: qiskit qsharp cirq pennylane go
+all: qiskit qsharp cirq pennylane go var
 
 qiskit:    ; $(PY) 01_qiskit_option_pricing/option_pricing_qae.py
 qsharp:    ; $(PY) 02_qsharp_grover/run_grover.py
 cirq:      ; $(PY) 03_cirq_bb84/bb84.py
 pennylane: ; $(PY) 04_pennylane_qaoa_portfolio/qaoa_portfolio.py
 go:        ; cd 05_go_pqc_hybrid_tls && go run .
+var:       ; $(PY) 06_qiskit_var_cvar/var_cvar_qae.py

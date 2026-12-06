@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: make qiskit qsharp cirq pennylane PY=python
+      - run: make qiskit qsharp cirq pennylane var PY=python
 
   go:
     runs-on: ubuntu-latest
