@@ -13,6 +13,13 @@ baseline. This repo is the code behind the **Qubits & Bonds** channel
 | 5 | **Go** standard library | ML-KEM (FIPS 203) + hybrid TLS 1.3 | The post-quantum migration that is shipping today |
 | 6 | **Qiskit** (Python) | 99% VaR and 97.5% Expected Shortfall | Quantum risk analysis: amplitude estimation of tail probabilities |
 
+![Option pricing with Quantum Amplitude Estimation](docs/screenshots/1.png)
+
+| | |
+|---|---|
+| ![Grover](docs/screenshots/2.png) | ![BB84](docs/screenshots/3.png) |
+| ![QAOA](docs/screenshots/4.png) | ![Post-quantum TLS](docs/screenshots/5.png) |
+
 ## Quick start
 
 ```bash
