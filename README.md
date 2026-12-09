@@ -20,6 +20,12 @@ baseline. This repo is the code behind the **Qubits & Bonds** channel
 | ![Grover](docs/screenshots/2.png) | ![BB84](docs/screenshots/3.png) |
 | ![QAOA](docs/screenshots/4.png) | ![Post-quantum TLS](docs/screenshots/5.png) |
 
+## Learn it: the Academy
+
+[`lessons/`](lessons/) is a step-by-step course built on these demos: theory, an exercise with an
+auto-grader, a quiz and a demo per lesson, from one qubit up to amplitude estimation and the classical–quantum hybrid stack.
+`make check L=01` grades your first exercise.
+
 ## Quick start
 
 ```bash

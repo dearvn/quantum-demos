@@ -1,0 +1,31 @@
+[
+  {
+    "q": "a = 0.25. What is the probability of 'good' after one Grover step (k = 1)?",
+    "choices": ["0.25", "0.5", "0.75", "1.0"],
+    "answer": 3,
+    "why": "θ = asin(0.5) = π/6, and sin²(3·π/6) = sin²(π/2) = 1."
+  },
+  {
+    "q": "One shot with k = 8 Grover steps costs how many oracle calls?",
+    "choices": ["8", "9", "16", "17"],
+    "answer": 3,
+    "why": "Each shot runs A once plus k Grover steps that each call A twice: 2k + 1 = 17."
+  },
+  {
+    "q": "Monte Carlo needs 1,000,000 samples for some accuracy. Roughly how many oracle calls does ideal AE need?",
+    "choices": ["1,000,000", "500,000", "about 1,000", "about 10"],
+    "answer": 2,
+    "why": "MC error ~1/√N and AE error ~1/N, so AE needs about √(1,000,000) = 1,000 calls (up to constants)."
+  },
+  {
+    "q": "Why is there no practical quantum advantage for option pricing today?",
+    "choices": [
+      "Large Grover powers need deep error-corrected circuits, and the constants are huge",
+      "Amplitude estimation has been disproven",
+      "Options cannot be written as expectations",
+      "Classical computers already reach 1/N error"
+    ],
+    "answer": 0,
+    "why": "The speed-up is provable, but it needs fault-tolerant hardware with thousands of logical qubits."
+  }
+]

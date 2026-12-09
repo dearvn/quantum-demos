@@ -1,0 +1,26 @@
+[
+  {
+    "q": "How many amplitudes describe a register of 10 qubits?",
+    "choices": ["10", "20", "100", "1,024"],
+    "answer": 3,
+    "why": "n qubits hold 2ⁿ amplitudes: 2¹⁰ = 1,024."
+  },
+  {
+    "q": "Qiskit reports the outcome '01' on two qubits. What happened?",
+    "choices": ["qubit 0 = 0, qubit 1 = 1", "qubit 0 = 1, qubit 1 = 0", "both qubits are 1", "it depends on the backend"],
+    "answer": 1,
+    "why": "Qiskit is little-endian: the rightmost character is qubit 0."
+  },
+  {
+    "q": "You run H on qubit 0, then CNOT(0 → 1), and measure. Which outcomes can appear?",
+    "choices": ["all four, 25% each", "only '00' and '11'", "only '01' and '10'", "only '00'"],
+    "answer": 1,
+    "why": "That is the Bell state (|00⟩ + |11⟩)/√2: the two qubits always agree."
+  },
+  {
+    "q": "Two independent assets go up with probability 0.5 each. What is P(both up)?",
+    "choices": ["0.5", "0.25", "1.0", "0.125"],
+    "answer": 1,
+    "why": "Independent qubits form a product state, so probabilities multiply: 0.5 × 0.5."
+  }
+]

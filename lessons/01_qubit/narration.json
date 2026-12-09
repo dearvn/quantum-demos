@@ -1,0 +1,20 @@
+{
+  "en": {
+    "pages": [
+      "Welcome to your first lesson. A normal bit is either zero or one. A qubit is different: its state is a pair of numbers called amplitudes. When you measure it, you get zero or one, and the chance of each is the square of its amplitude. Let's give it a finance meaning. Zero means the stock goes down tomorrow, one means it goes up. A qubit whose up amplitude squared is point six is a market that goes up sixty percent of the time.",
+      "Every qubit starts at zero, pointing straight along one axis. Gates turn that arrow. The gate you will use most in finance is the R Y rotation. Turn by an angle theta, and the chance of measuring one becomes sine squared of theta over two. So if you want a market that goes up with probability p, you just solve for the angle. A quarter turn gives a fair coin, and a half turn flips zero into one.",
+      "Here is the catch. You can never read the amplitudes directly. You prepare the qubit, measure it, and repeat. Each run is one coin flip, and your estimate is simply hits divided by shots. That is classical Monte Carlo, and its error shrinks like one over the square root of N. To be ten times more accurate, you need a hundred times more shots. Remember this wall. Amplitude estimation, in lesson five, is how quantum computers get past it.",
+      "Now it's your turn. In the code tab, write three small functions: the angle for a given probability, a one-qubit circuit with that probability, and the Monte Carlo error for a number of shots. Press run checks whenever you like. Every green check earns experience points, and when everything is green, take the quiz to finish the lesson."
+    ],
+    "play": "This is your qubit. Drag the theta slider and watch the arrow turn and the odds change. Then press measure to flip the coin a hundred times. Can you hit the gold target?"
+  },
+  "vi": {
+    "pages": [
+      "Chào mừng em đến với bài học đầu tiên. Một bit bình thường chỉ là không hoặc một. Qubit thì khác: trạng thái của nó là một cặp số, gọi là biên độ. Khi đo, em sẽ nhận được không hoặc một, và xác suất của mỗi kết quả bằng bình phương biên độ của nó. Hãy gắn nó với tài chính nhé. Không nghĩa là ngày mai cổ phiếu giảm, một nghĩa là cổ phiếu tăng. Nếu bình phương biên độ của trạng thái tăng là không phẩy sáu, thì đó là một thị trường tăng sáu mươi phần trăm số lần.",
+      "Qubit nào cũng bắt đầu ở trạng thái không, giống một mũi tên nằm dọc theo một trục. Các cổng lượng tử sẽ xoay mũi tên đó. Cổng em sẽ dùng nhiều nhất trong tài chính là phép xoay R Y. Xoay một góc theta, xác suất đo được một sẽ bằng sin bình phương của theta chia hai. Vậy muốn thị trường tăng với xác suất p, em chỉ cần giải ra góc. Xoay một phần tư vòng là đồng xu công bằng, xoay nửa vòng thì không biến thành một.",
+      "Nhưng có một điều quan trọng. Em không bao giờ đọc trực tiếp được biên độ. Em phải chuẩn bị qubit, đo, rồi lặp lại. Mỗi lần chạy là một lần tung đồng xu, và ước lượng của em chỉ là số lần trúng chia cho số lần đo. Đó chính là Monte Carlo cổ điển, sai số giảm theo một chia căn bậc hai của N. Muốn chính xác gấp mười, em cần đo nhiều gấp một trăm lần. Hãy nhớ bức tường này. Ở bài năm, ước lượng biên độ sẽ giúp máy lượng tử vượt qua nó.",
+      "Giờ đến lượt em. Trong thẻ Code, em viết ba hàm nhỏ: góc xoay cho một xác suất cho trước, mạch một qubit có xác suất đó, và sai số Monte Carlo theo số lần đo. Bấm chạy kiểm tra bất cứ lúc nào. Mỗi dấu xanh được cộng điểm kinh nghiệm, và khi tất cả đều xanh, em làm bài trắc nghiệm để hoàn thành bài học."
+    ],
+    "play": "Đây là qubit của em. Kéo thanh trượt theta để xem mũi tên xoay và xác suất thay đổi. Rồi bấm đo để tung đồng xu một trăm lần. Em có chỉnh trúng mục tiêu màu vàng không?"
+  }
+}

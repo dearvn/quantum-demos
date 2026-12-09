@@ -1,0 +1,20 @@
+{
+  "en": {
+    "pages": [
+      "To price an option, you need the distribution of tomorrow's price. Cut the price range into a grid of two to the n points, each with its probability, for example from a log normal model. Then store it in n qubits by making each amplitude the square root of its probability. Each basis state is one price. Five qubits give a thirty two point grid, exactly what demo one uses.",
+      "A loading circuit is a binary tree of R Y rotations. The first rotation splits the probability between the lower and upper half of the grid. Then controlled rotations split each half, and so on down to single prices. Here is the catch: a general loader needs about two to the n rotations. If loading costs as much as the classical work, the speed up disappears. Every honest claim has to pay for this step.",
+      "Now the key trick. Take any payoff and scale it between zero and one. Add one extra qubit, the objective qubit, and for every price, rotate it by an angle controlled on the register holding that price. The probability that the objective qubit reads one is then exactly the expected payoff. The whole option price now lives in one qubit's amplitude. Estimating it is the job of amplitude estimation, in the next lesson.",
+      "Your exercise: turn probabilities into amplitudes and reject inputs that don't add up to one, load a distribution with Qiskit's state preparation, and build the expectation circuit with one controlled rotation per price. In the play tab, change the strike and the volatility, and watch the objective qubit fill up."
+    ],
+    "play": "Here is a price distribution loaded into qubits. Move the sliders for the number of qubits, the volatility and the strike. Hover a bar to see which basis state holds that price."
+  },
+  "vi": {
+    "pages": [
+      "Muốn định giá một quyền chọn, em cần phân phối của giá ngày mai. Chia khoảng giá thành một lưới gồm hai mũ n điểm, mỗi điểm có một xác suất, ví dụ lấy từ mô hình log chuẩn. Sau đó lưu vào n qubit bằng cách cho mỗi biên độ bằng căn bậc hai của xác suất tương ứng. Mỗi trạng thái cơ sở là một mức giá. Năm qubit cho lưới ba mươi hai điểm, đúng như demo một đang dùng.",
+      "Mạch nạp dữ liệu là một cây nhị phân gồm các phép xoay R Y. Phép xoay đầu tiên chia xác suất giữa nửa dưới và nửa trên của lưới giá. Rồi các phép xoay có điều khiển chia tiếp từng nửa, cứ thế cho đến từng mức giá. Nhưng có một cái giá phải trả: một mạch nạp tổng quát cần khoảng hai mũ n phép xoay. Nếu nạp dữ liệu tốn bằng cả phần tính cổ điển, thì lợi thế tốc độ biến mất. Mọi tuyên bố trung thực đều phải tính bước này.",
+      "Giờ là mẹo quan trọng nhất. Lấy một hàm lợi nhuận bất kỳ và chia tỷ lệ về khoảng từ không đến một. Thêm một qubit nữa, gọi là qubit mục tiêu, và với mỗi mức giá, xoay nó một góc có điều khiển theo đúng mức giá đó. Khi đó, xác suất qubit mục tiêu đo ra một chính bằng lợi nhuận kỳ vọng. Cả giá quyền chọn giờ nằm trong biên độ của một qubit duy nhất. Ước lượng nó là việc của ước lượng biên độ, ở bài tiếp theo.",
+      "Bài tập của em: đổi xác suất thành biên độ và báo lỗi nếu tổng không bằng một, nạp phân phối bằng state preparation của Qiskit, và dựng mạch kỳ vọng với một phép xoay có điều khiển cho mỗi mức giá. Ở thẻ Play, em hãy đổi giá thực hiện và độ biến động, rồi xem qubit mục tiêu đầy lên."
+    ],
+    "play": "Đây là phân phối giá đã nạp vào các qubit. Kéo thanh trượt số qubit, độ biến động và giá thực hiện. Rê chuột lên một cột để xem trạng thái cơ sở nào giữ mức giá đó."
+  }
+}

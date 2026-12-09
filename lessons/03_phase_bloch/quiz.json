@@ -1,0 +1,36 @@
+[
+  {
+    "q": "|+⟩ and |−⟩ both measure 0 or 1 with 50% each. What is different about them?",
+    "choices": [
+      "Nothing: they are the same state",
+      "Their relative phase: + versus −, opposite ends of the Bloch sphere's equator",
+      "|−⟩ has negative probability",
+      "|−⟩ uses two qubits"
+    ],
+    "answer": 1,
+    "why": "Same odds, different phase. An H gate turns |+⟩ into |0⟩ and |−⟩ into |1⟩, so the difference becomes measurable."
+  },
+  {
+    "q": "You apply a T gate to |0⟩ and measure. What is P(1)?",
+    "choices": ["0", "0.146", "0.5", "1"],
+    "answer": 0,
+    "why": "T only rotates about the z-axis. |0⟩ sits on that axis (the north pole), so nothing happens."
+  },
+  {
+    "q": "What does the circuit H → Z → H do to |0⟩?",
+    "choices": ["Leaves it as |0⟩", "Turns it into |1⟩ (it acts like X)", "Makes a 50/50 coin", "Adds a global phase only"],
+    "answer": 1,
+    "why": "H moves to |+⟩, Z flips it to |−⟩, H maps |−⟩ to |1⟩. The phase flip became a bit flip: interference."
+  },
+  {
+    "q": "In Grover search and amplitude estimation, how is a 'good' outcome marked?",
+    "choices": [
+      "By measuring it early",
+      "By flipping the sign (phase) of its amplitude",
+      "By copying it into another qubit",
+      "By setting its amplitude to zero"
+    ],
+    "answer": 1,
+    "why": "The oracle multiplies good states by −1. Invisible on its own, it becomes a probability boost after the H-based diffusion step."
+  }
+]

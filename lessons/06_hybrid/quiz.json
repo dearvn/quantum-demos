@@ -1,0 +1,41 @@
+[
+  {
+    "q": "In lesson 5's amplitude estimation, which part ran on a classical computer?",
+    "choices": [
+      "Nothing: it was a fully quantum algorithm",
+      "The maximum-likelihood search that turned hit counts into an estimate",
+      "The Grover operator",
+      "The measurement"
+    ],
+    "answer": 1,
+    "why": "The QPU only returns shots. Turning them into a number is classical post-processing, as in every hybrid algorithm."
+  },
+  {
+    "q": "Why can't a quantum circuit apply a plain AND gate to two qubits?",
+    "choices": [
+      "AND is not reversible: two input bits, one output bit, so information is lost",
+      "Qubits cannot hold 0 or 1",
+      "AND needs a measurement",
+      "It can; quantum chips have native AND gates"
+    ],
+    "answer": 0,
+    "why": "Quantum gates are unitary, so reversible. The Toffoli gate keeps a and b and writes a ∧ b into a third qubit."
+  },
+  {
+    "q": "A statevector simulator needs 16 GB for 30 qubits. How much for 31?",
+    "choices": ["16.5 GB", "17 GB", "32 GB", "480 GB"],
+    "answer": 2,
+    "why": "Memory is 16 · 2ⁿ bytes, so each extra qubit doubles it."
+  },
+  {
+    "q": "In a variational (hybrid) algorithm, what does the classical optimizer see?",
+    "choices": [
+      "The full statevector",
+      "Only measured numbers, such as a cost estimated from shots",
+      "The chip's error rates",
+      "Nothing: the QPU optimizes itself"
+    ],
+    "answer": 1,
+    "why": "The circuit is a black-box function of its parameters. That is also why the loop can calibrate around imperfect hardware."
+  }
+]

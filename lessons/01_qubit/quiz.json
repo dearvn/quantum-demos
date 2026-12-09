@@ -1,0 +1,26 @@
+[
+  {
+    "q": "A qubit is in the state 0.6|0⟩ + 0.8|1⟩. What is the probability of measuring 1?",
+    "choices": ["0.8", "0.64", "0.36", "0.4"],
+    "answer": 1,
+    "why": "Probabilities are squared amplitudes: 0.8² = 0.64. (Check: 0.6² + 0.8² = 1.)"
+  },
+  {
+    "q": "Which RY angle turns |0⟩ into a fair 50/50 coin?",
+    "choices": ["π", "π/4", "π/2", "2π"],
+    "answer": 2,
+    "why": "P(1) = sin²(θ/2) = sin²(π/4) = 0.5. θ = π would flip to |1⟩ every time."
+  },
+  {
+    "q": "Monte Carlo with 1,000 shots has an error of 1%. About how many shots do you need for 0.1%?",
+    "choices": ["10,000", "100,000", "1,000,000", "3,000"],
+    "answer": 1,
+    "why": "Error falls as 1/√N, so 10× less error needs 100× more shots: 100,000."
+  },
+  {
+    "q": "After you measure a qubit and get 1, what can you say about its amplitudes before the measurement?",
+    "choices": ["β was 1", "β was not zero", "α was zero", "β was larger than α"],
+    "answer": 1,
+    "why": "One shot only tells you P(1) > 0. To learn the amplitudes you must repeat the preparation many times."
+  }
+]

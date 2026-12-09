@@ -1,0 +1,102 @@
+{
+  "title": "Qubits & Bonds Academy",
+  "tagline": "Quantum computing for finance, one runnable lesson at a time",
+  "lessons": [
+    {
+      "id": "01",
+      "title": "One qubit: an up/down market",
+      "subtitle": "Amplitudes, the RY rotation, and why measuring is just sampling",
+      "status": "ready",
+      "xp": 100,
+      "playground": "qubit",
+      "demo": "lessons/01_qubit/demo.py"
+    },
+    {
+      "id": "02",
+      "title": "Two qubits: correlated assets",
+      "subtitle": "Tensor products, Qiskit bit order, CNOT and the Bell state",
+      "status": "ready",
+      "xp": 120,
+      "playground": "bell",
+      "demo": "lessons/02_entanglement/demo.py"
+    },
+    {
+      "id": "03",
+      "title": "Phase and the Bloch sphere",
+      "subtitle": "Complex amplitudes, RZ/S/T, and interference you can see",
+      "status": "ready",
+      "xp": 120,
+      "playground": "bloch",
+      "demo": "lessons/03_phase_bloch/demo.py"
+    },
+    {
+      "id": "04",
+      "title": "Loading a price distribution",
+      "subtitle": "2ⁿ prices in n qubits, and an expectation in one qubit's amplitude",
+      "status": "ready",
+      "xp": 150,
+      "playground": "distribution",
+      "demo": "lessons/04_state_loading/demo.py"
+    },
+    {
+      "id": "05",
+      "title": "Amplitude estimation: beating 1/√N",
+      "subtitle": "Grover powers, maximum likelihood, and the quadratic speed-up over Monte Carlo",
+      "status": "ready",
+      "xp": 200,
+      "playground": "ae",
+      "demo": "01_qiskit_option_pricing/option_pricing_qae.py"
+    },
+    {
+      "id": "06",
+      "title": "Classical ↔ Quantum: the hybrid stack",
+      "subtitle": "The QPU as a coprocessor: reversible logic, the 2ⁿ simulation wall, and the hybrid loop",
+      "status": "ready",
+      "xp": 200,
+      "playground": "hybrid",
+      "demo": "lessons/06_hybrid/demo.py"
+    },
+    {
+      "id": "07",
+      "title": "Pricing a European call",
+      "subtitle": "Payoff circuits and the full QAE pipeline (demo 1)",
+      "status": "soon",
+      "xp": 200
+    },
+    {
+      "id": "08",
+      "title": "VaR and Expected Shortfall",
+      "subtitle": "Tail probabilities and bisection on a quantum CDF (demo 6)",
+      "status": "soon",
+      "xp": 200
+    },
+    {
+      "id": "09",
+      "title": "Credit risk",
+      "subtitle": "Gaussian conditional independence and economic capital",
+      "status": "soon",
+      "xp": 250
+    },
+    {
+      "id": "10",
+      "title": "Path-dependent options",
+      "subtitle": "Asian and barrier options on a qubit register",
+      "status": "soon",
+      "xp": 250
+    },
+    {
+      "id": "11",
+      "title": "Greeks",
+      "subtitle": "Finite differences versus quantum gradient estimation",
+      "status": "soon",
+      "xp": 250
+    },
+    {
+      "id": "12",
+      "title": "When does quantum beat Monte Carlo?",
+      "subtitle": "Logical qubits, T-depth and the advantage threshold",
+      "status": "soon",
+      "xp": 300
+    }
+  ]
+}

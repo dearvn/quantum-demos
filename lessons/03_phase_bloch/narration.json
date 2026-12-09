@@ -1,0 +1,24 @@
+{
+  "en": {
+    "pages": [
+      "So far every amplitude was an ordinary number. In general they are complex numbers. Multiplying the whole state by a phase changes nothing you can ever measure, so only two things really matter: the size of the amplitudes, which sets the odds, and the angle between them, called the relative phase. The phase never changes the odds on its own, yet it is the ingredient that makes quantum algorithms work.",
+      "Those two angles are the latitude and longitude of a point on a sphere, the Bloch sphere. The north pole is zero, the south pole is one. Around the equator live all the fifty fifty states: plus, minus, plus i and minus i. They all measure fifty fifty, but they are different states. A measurement only sees the height of the arrow. The longitude, the phase, is invisible to it.",
+      "Every one qubit gate is a rotation of the sphere. The phase gates, Z, S, T and R Z, spin it around the vertical axis. That slides the arrow along a line of latitude, so the height stays the same, and the odds stay the same. If you measured right after a T gate, you could never tell it was there.",
+      "So how do we see a phase? Sandwich it between two Hadamard gates. The first Hadamard puts the arrow on the equator. The phase gate turns it around. The second Hadamard tips the equator back up to the poles, so the longitude becomes a latitude, which a measurement can see. This is an interferometer, and every quantum speed up in this course has this shape.",
+      "A phase oracle multiplies one chosen state by minus one and leaves the others alone. On two qubits, the C Z gate marks the state one one. To mark any other state, flip the right qubits with X, apply C Z, and flip them back. In amplitude estimation, the oracle marks the good outcomes, the ones whose probability is the price.",
+      "Your exercise: build a state from its two angles, compute its point on the Bloch sphere, build the Hadamard, phase, Hadamard interferometer, and build a phase oracle for any of the four states. Spin the sphere in the play tab first, and watch which gates move the arrow up and down, and which only slide it sideways."
+    ],
+    "play": "This is the Bloch sphere. Drag it to turn it around. Every gate button is a rotation. Try Hadamard, then T a few times, and watch the arrow slide around the gold ring without changing the odds."
+  },
+  "vi": {
+    "pages": [
+      "Từ đầu đến giờ, mọi biên độ đều là số thực bình thường. Thật ra chúng là số phức. Nhân cả trạng thái với một pha chung không làm thay đổi bất cứ điều gì em đo được, nên chỉ có hai thứ thật sự quan trọng: độ lớn của các biên độ, quyết định xác suất, và góc lệch giữa chúng, gọi là pha tương đối. Bản thân pha không làm thay đổi xác suất, nhưng nó lại là nguyên liệu giúp các thuật toán lượng tử hoạt động.",
+      "Hai góc đó chính là vĩ độ và kinh độ của một điểm trên mặt cầu, gọi là quả cầu Bloch. Cực bắc là trạng thái không, cực nam là trạng thái một. Trên đường xích đạo là tất cả các trạng thái năm mươi năm mươi: cộng, trừ, cộng i và trừ i. Đo cái nào cũng ra năm mươi năm mươi, nhưng chúng là những trạng thái khác nhau. Phép đo chỉ nhìn thấy độ cao của mũi tên. Kinh độ, tức là pha, thì phép đo không thấy được.",
+      "Mỗi cổng một qubit là một phép xoay quả cầu. Các cổng pha Z, S, T và R Z xoay quanh trục thẳng đứng. Mũi tên trượt dọc theo một vòng vĩ độ, nên độ cao giữ nguyên, và xác suất cũng giữ nguyên. Nếu em đo ngay sau một cổng T, em sẽ không bao giờ biết là nó đã ở đó.",
+      "Vậy làm sao để nhìn thấy pha? Kẹp nó giữa hai cổng Hadamard. Cổng Hadamard đầu tiên đưa mũi tên về xích đạo. Cổng pha xoay nó đi một góc. Cổng Hadamard thứ hai lật xích đạo trở lại hai cực, nên kinh độ biến thành vĩ độ, và phép đo thấy được. Đây là một giao thoa kế, và mọi phép tăng tốc lượng tử trong khóa học này đều có hình dạng như vậy.",
+      "Oracle pha nhân một trạng thái được chọn với trừ một, và giữ nguyên các trạng thái còn lại. Với hai qubit, cổng C Z đánh dấu trạng thái một một. Muốn đánh dấu trạng thái khác, em lật đúng các qubit bằng cổng X, áp C Z, rồi lật lại. Trong ước lượng biên độ, oracle đánh dấu các kết quả tốt, tức là những kết quả mà xác suất của chúng chính là giá cần tìm.",
+      "Bài tập của em: tạo trạng thái từ hai góc, tính vị trí của nó trên quả cầu Bloch, dựng giao thoa kế Hadamard, pha, Hadamard, và dựng oracle pha cho bất kỳ trạng thái nào trong bốn trạng thái. Hãy xoay quả cầu ở thẻ Play trước, để thấy cổng nào đưa mũi tên lên xuống, và cổng nào chỉ trượt nó sang ngang."
+    ],
+    "play": "Đây là quả cầu Bloch. Kéo để xoay nó. Mỗi nút cổng là một phép xoay. Thử cổng Hadamard, rồi bấm T vài lần, và xem mũi tên trượt quanh vòng vàng mà xác suất không hề đổi."
+  }
+}

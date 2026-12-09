@@ -1,0 +1,36 @@
+[
+  {
+    "q": "A grid of 64 prices is loaded into qubits. How many qubits hold it?",
+    "choices": ["64", "8", "6", "32"],
+    "answer": 2,
+    "why": "2⁶ = 64, so 6 qubits index 64 grid points."
+  },
+  {
+    "q": "The probability of grid point i is 0.09. What amplitude does |i⟩ get?",
+    "choices": ["0.09", "0.3", "0.0081", "0.045"],
+    "answer": 1,
+    "why": "Amplitudes are square roots of probabilities: √0.09 = 0.3."
+  },
+  {
+    "q": "Why does the objective qubit read 1 with probability E[f(S)]?",
+    "choices": [
+      "Each grid point i rotates it so P(1 | i) = fᵢ, and the grid points occur with probability pᵢ",
+      "Because f is linear",
+      "Qiskit computes the expectation classically",
+      "Because the payoff is always below 1"
+    ],
+    "answer": 0,
+    "why": "By the law of total probability, P(1) = Σ pᵢ·P(1 | i) = Σ pᵢ fᵢ."
+  },
+  {
+    "q": "What is the main practical risk to a quantum speed-up in this step?",
+    "choices": [
+      "Loading a general distribution can take about 2ⁿ gates",
+      "Qubits cannot store probabilities",
+      "The payoff must be linear",
+      "Measurement destroys the price grid"
+    ],
+    "answer": 0,
+    "why": "A generic loader costs O(2ⁿ) gates. If loading is that expensive, the speed-up can disappear."
+  }
+]

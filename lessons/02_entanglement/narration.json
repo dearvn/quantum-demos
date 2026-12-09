@@ -1,0 +1,20 @@
+{
+  "en": {
+    "pages": [
+      "Two qubits have four possible outcomes, so their state is four amplitudes. Three qubits give eight, and n qubits give two to the power n. When the qubits are independent, their probabilities simply multiply, like two separate coin flips. This doubling is why quantum finance is interesting at all. With thirty qubits you hold about a billion amplitudes, enough for a price distribution on a billion grid points.",
+      "A small detail that trips up everyone once. When Qiskit prints an outcome like one zero, the rightmost character is qubit zero. So one zero means qubit one is up and qubit zero is down. Learn this ordering now, because every finance circuit maps a price index onto a register of qubits in exactly this way.",
+      "The C NOT gate flips its target only when the control qubit is one. Put the first qubit into a fifty fifty coin with a Hadamard gate, then apply C NOT onto the second qubit. Now the two assets always move together: both down or both up, never one without the other. This is the Bell state, and it cannot be written as two separate qubits. That is what entanglement means.",
+      "Your exercise: build the Bell state, build its opposite where the assets always move in different directions, compute the joint probabilities of two independent qubits in Qiskit's order, and finally a circuit that produces them. Try the play tab first. Building the circuits gate by gate makes the code much easier."
+    ],
+    "play": "Click the gate buttons to build a two qubit circuit, and watch the four amplitudes below. Try a Hadamard on qubit zero, then a C NOT. Notice when the label says entangled."
+  },
+  "vi": {
+    "pages": [
+      "Hai qubit có bốn kết quả có thể xảy ra, nên trạng thái của chúng gồm bốn biên độ. Ba qubit cho tám, và n qubit cho hai mũ n. Khi các qubit độc lập với nhau, xác suất của chúng chỉ đơn giản nhân lại, giống như tung hai đồng xu riêng biệt. Chính sự nhân đôi này làm cho tài chính lượng tử trở nên thú vị. Với ba mươi qubit, em giữ được khoảng một tỷ biên độ, đủ cho một phân phối giá trên một tỷ điểm lưới.",
+      "Có một chi tiết nhỏ mà ai cũng từng nhầm. Khi Qiskit in ra kết quả như một không, ký tự ngoài cùng bên phải là qubit số không. Vậy một không nghĩa là qubit một tăng, còn qubit không giảm. Em hãy nhớ thứ tự này ngay từ bây giờ, vì mọi mạch tài chính đều gán chỉ số giá vào dãy qubit đúng theo cách này.",
+      "Cổng C NOT chỉ lật qubit đích khi qubit điều khiển bằng một. Đưa qubit thứ nhất về đồng xu năm mươi năm mươi bằng cổng Hadamard, rồi áp C NOT lên qubit thứ hai. Bây giờ hai tài sản luôn đi cùng nhau: cùng giảm hoặc cùng tăng, không bao giờ lệch nhau. Đây là trạng thái Bell, và nó không thể viết thành hai qubit riêng rẽ. Đó chính là ý nghĩa của vướng víu lượng tử.",
+      "Bài tập của em: dựng trạng thái Bell, dựng trạng thái ngược lại khi hai tài sản luôn đi ngược chiều, tính xác suất chung của hai qubit độc lập theo thứ tự của Qiskit, và cuối cùng là một mạch tạo ra đúng các xác suất đó. Em nên thử thẻ Play trước. Dựng mạch từng cổng một sẽ giúp viết code dễ hơn nhiều."
+    ],
+    "play": "Bấm các nút cổng để dựng một mạch hai qubit, và xem bốn biên độ bên dưới. Thử cổng Hadamard trên qubit không, rồi C NOT. Để ý lúc dòng chữ báo vướng víu."
+  }
+}
