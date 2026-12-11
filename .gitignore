@@ -3,3 +3,9 @@ __pycache__/
 *.pyc
 .DS_Store
 episodes/
+
+# real market snapshots for demo 7: keep local
+07_dwave_hedge/data/
+
+# real bars for demo 8 (TradingView data: your own research, not for redistribution)
+08_fake_candle_qml/data/

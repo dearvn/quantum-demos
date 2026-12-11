@@ -12,6 +12,8 @@ baseline. This repo is the code behind the **Qubits & Bonds** channel
 | 4 | **PennyLane** (Xanadu) | Constrained portfolio selection | QAOA with an XY mixer finds the brute-force optimum |
 | 5 | **Go** standard library | ML-KEM (FIPS 203) + hybrid TLS 1.3 | The post-quantum migration that is shipping today |
 | 6 | **Qiskit** (Python) | 99% VaR and 97.5% Expected Shortfall | Quantum risk analysis: amplitude estimation of tail probabilities |
+| 7 | **D-Wave Ocean** (Python) | Cheapest SPY/SPX options hedge | Annealing on a constrained model, polished classically, matches the exact MILP optimum |
+| 8 | **PennyLane** + scikit-learn | "Fake" hammer candles on 11 real markets | A quantum-kernel SVM does no better than always guessing; waiting for the next candle does |
 
 ![Option pricing with Quantum Amplitude Estimation](docs/screenshots/1.png)
 
@@ -29,8 +31,8 @@ auto-grader, a quiz and a demo per lesson, from one qubit up to amplitude estima
 ## Quick start
 
 ```bash
-make setup   # Python 3.12 venv with Qiskit, Cirq, PennyLane and Q# (needs uv)
-make all     # runs all six demos (Go 1.25+ for demo 5)
+make setup   # Python 3.12 venv with Qiskit, Cirq, PennyLane, Q# and D-Wave Ocean (needs uv)
+make all     # runs all eight demos (Go 1.25+ for demo 5; demo 8 needs bars from fetch_bars.py)
 ```
 
 Every demo runs on a laptop simulator in under 20 seconds; no quantum hardware or cloud account is needed.
@@ -148,6 +150,90 @@ quantum run made oracle queries. One amplitude estimation measures a tail probab
 smaller, 1.3–1.7×, for two reasons. Bisection spends most of its budget on easy steps, and
 on this grid the 98.99% and 99.15% points straddle the 99% level, so any method sometimes
 lands one $68,672 step off.
+
+## 7. Cheapest options hedge with D-Wave annealing (Ocean SDK)
+
+[`07_dwave_hedge/hedge_optimizer.py`](07_dwave_hedge/hedge_optimizer.py)
+
+A short SPY strangle has run into the money: too much delta, too much negative gamma. Which
+options should you buy, in whole lots and at most 3 different contracts, to bring delta within
+±150 shares and gamma above −250 shares per 1% move for the lowest premium? There are 21 candidate
+contracts within ±2.2% of spot with 0–7 lots each, which gives 9.2 × 10¹⁸ possible hedges.
+
+This is a constrained quadratic model (CQM), the input D-Wave's hybrid solver takes. Locally the
+CQM becomes a 168-variable QUBO (penalties plus slack bits) and is sampled by simulated annealing,
+the classical stand-in for the annealer. A short classical local search then polishes the
+annealing samples, which is the same split a hybrid quantum–classical solver makes. The answer is
+checked against the exact optimum from a MILP solver (scipy/HiGHS).
+
+On the real SPY chain expiring 2026-12-16, at the 2026-12-08 close (SPY 724.36):
+
+```
+Book to hedge: -20 722P, -8 740C
+  delta +725.2 shares  ·  gamma -350.4 shares per 1% move
+Classical MILP (exact)   +7 711P, +6 714P, +5 719P    cost $   9,536   delta +147.2   gamma  -154.8       17 ms
+Annealing, raw sample    +4 711P, +4 716P, +7 724P    cost $  10,024   delta +143.3   gamma  -172.7     2680 ms
+Annealing + polish       +7 711P, +6 714P, +5 719P    cost $   9,536   delta +147.2   gamma  -154.8       48 ms
+    168 QUBO variables · 47/200 annealing samples feasible
+```
+
+The polished hedge matched the exact optimum on every seed tried (1, 3, 7, 11, 42), on the SPY chain
+and on the model chain. The raw annealing samples did not. On SPY, 12–24% of them meet all the
+constraints, and the best one costs 5–13% more. On the model chain the figures are 5–9% and 14–40%.
+A good MILP solver gets the exact answer in milliseconds, so at this size annealing has no
+advantage. The demo shows how a trading problem is written for an annealer, and gives a baseline
+to judge real D-Wave hardware against.
+
+- With no arguments, the demo uses a Black-Scholes model chain for SPX with a skew, not market
+  data, so it runs offline.
+- `--chain spy.json --spot 724.36` reads a real chain with bid/ask and Greeks. It accepts the
+  shape `tradingview_ws.options.chain()` returns (`{"rows": [{"strike", "call": {...}, "put":
+  {...}}]}`) or flat rows (`strike_price`, `ask_call`, `delta_call`, `gamma_call`, ...). Limits
+  are in share-equivalents and % moves, so the same settings fit SPY and SPX.
+- `--solver hybrid` sends the same CQM to D-Wave's `LeapHybridCQMSampler`. This needs
+  `pip install dwave-system` and a Leap API token.
+
+## 8. Can a quantum kernel spot a fake candle?
+
+[`08_fake_candle_qml/fake_candle.py`](08_fake_candle_qml/fake_candle.py)
+
+A popular trading tip says: in a downtrend, don't buy a hammer (long lower wick) when it prints.
+Wait for the reaction. If price breaks the wick's low, the hammer was "fake" and the trend goes on.
+The demo tests that tip on real daily bars for SPY, QQQ, IWM, GLD, TLT, AAPL, NVDA (2007–2026),
+BTC and ETH (2018–2026), plus hourly SPY and BTC, then asks whether a quantum kernel can call
+"fake" at the hammer's close. Each trade is held 5 bars. Returns are in ATR units so markets
+can be pooled, and there are no fees.
+
+On 573 downtrend hammers (as of 2026-12-10):
+
+| Rule | Trades | Avg return | 95% CI | Win rate |
+|---|---:|---:|---|---:|
+| Buy the hammer at its close | 573 | −0.06 ATR | −0.21 to +0.09 | 51.5% |
+| Buy any day in the same downtrend | 18,851 | +0.10 ATR | +0.07 to +0.12 | 54.4% |
+| Wait for the reaction, go with the break | 519 | **+0.30 ATR** | +0.14 to +0.45 | 55.9% |
+
+Only 22% of hammers were "fake" (the low broke first). The hammer's high is closer to its close
+than its low, so a break of the high is the likelier first event by construction.
+
+Can a model tell the fakes at the close? Eight features (wick and body shape, size against ATR,
+distance from the 20-bar average, RSI, the last 5 bars' move, volume). The first 70% of each
+market's hammers are used for training and the last 30% for testing:
+
+| Model | Test accuracy | AUC |
+|---|---:|---:|
+| Always guess "real" | 74.2% | 0.50 |
+| Logistic regression | 73.6% | 0.62 |
+| Classical SVM (RBF) | 74.8% | 0.64 |
+| Quantum-kernel SVM (8 qubits, IQP circuit) | 73.6% | 0.58 |
+
+No model beats the dumb baseline by more than noise. The quantum kernel's mean off-diagonal
+value is 0.04, which means it sees almost every pair of hammers as unrelated (kernel
+concentration), so it has little to learn from. The useful information is in the next candle,
+which no model has at the close. That is why waiting works.
+
+- `fetch_bars.py` downloads the bars with [tradingview_ws](https://github.com/dearvn/tradingview_ws)
+  into `data/`, which is gitignored. Use it for your own research only.
+- The quantum kernel is simulated (PennyLane statevector, 519 circuits, about 1 s).
 
 ## Honest caveats
 
